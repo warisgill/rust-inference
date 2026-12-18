@@ -1,0 +1,36 @@
+{
+  "name": "dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers-extra/features/starship:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/rust:1": {}
+  },
+  "remoteUser": "vscode",
+  "shutdownAction": "none",
+  "runArgs": ["--restart", "unless-stopped", "--gpus", "all", "--shm-size=16g"],
+  "mounts": [
+    "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=uv-cache-${devcontainerId},target=/home/vscode/.cache/uv,type=volume",
+    "source=gh-config-${devcontainerId},target=/home/vscode/.config/gh,type=volume",
+    "source=copilot-config-${devcontainerId},target=/home/vscode/.copilot,type=volume",
+    "source=cargo-registry-${devcontainerId},target=/usr/local/cargo/registry,type=volume"
+  ],
+  "containerEnv": {
+    "UV_PROJECT_ENVIRONMENT": ".venv-container",
+    "UV_LINK_MODE": "copy",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "DO_NOT_TRACK": "1",
+    "AZURE_TOKEN_CREDENTIALS": "dev"
+  },
+  "postStartCommand": "sudo chown -R vscode:vscode ~/.claude ~/.cache/uv ~/.config/gh ~/.copilot /usr/local/cargo/registry"
+}
