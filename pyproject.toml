@@ -1,0 +1,7 @@
+[project]
+name = "rust-inference"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "vllm>=0.35.0",
+]
